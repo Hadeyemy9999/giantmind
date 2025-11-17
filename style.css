@@ -220,7 +220,7 @@ h3 {
 .hero h2 {
   font-size: clamp(2.5em, 6vw, 4.5em);
   margin-bottom: 25px;
-  color: var(--color-white);
+  color: var(--color-blue);
   font-weight: 700;
 }
 
@@ -250,7 +250,7 @@ h3 {
 
 .primary-cta {
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-red);
   border: 2px solid var(--color-primary);
 }
 
@@ -263,7 +263,7 @@ h3 {
 
 .secondary-cta {
   background-color: transparent;
-  color: var(--color-white);
+  color: var(--color-blue);
   border: 2px solid var(--color-white);
 }
 
