@@ -1,0 +1,643 @@
+/* --- 1. Base Styles & Variables --- */
+:root {
+  --color-primary: #cc0000; /* Deep Red */
+  --color-secondary: #ff6b6b; /* Light Red/Coral */
+  --color-text-dark: #1a1a1a; /* Near Black */
+  --color-dark-bg: #111111; /* Very Dark Charcoal */
+  --color-white: #ffffff;
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Roboto", sans-serif;
+  --box-shadow-subtle: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --box-shadow-card: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-text-dark);
+  background: #f8f8f8; /* Light gray background */
+}
+
+.container {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-secondary);
+}
+
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--color-text-dark);
+}
+
+h2 {
+  font-size: clamp(2em, 5vw, 3em);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h3 {
+  font-size: clamp(1.5em, 4vw, 2.2em);
+  color: var(--color-primary);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.intro-text {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+  font-size: 1.15em;
+  font-weight: 300;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.dark-bg {
+  background: var(--color-dark-bg);
+  color: var(--color-white);
+}
+
+.dark-bg h3,
+.dark-bg h2 {
+  color: var(--color-white);
+}
+
+.red-text {
+  color: var(--color-primary) !important;
+}
+
+/* --- 2. Navigation Bar (Header) --- */
+.navbar {
+  background: var(--color-white);
+  padding: 15px 0;
+  box-shadow: var(--box-shadow-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo {
+  color: var(--color-primary);
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.navbar nav ul {
+  list-style: none;
+  display: flex;
+}
+
+.navbar nav ul li a {
+  color: var(--color-text-dark);
+  padding: 10px 18px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: color 0.3s, background 0.3s, border-bottom 0.3s;
+}
+
+.navbar nav ul li a:hover {
+  background: rgba(204, 0, 0, 0.05);
+  color: var(--color-primary);
+}
+
+.navbar nav ul li a.active {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 5px;
+}
+
+.navbar nav ul li a.cta-link {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 8px 15px;
+  margin-left: 15px;
+  border-radius: 50px;
+  transition: background 0.3s ease;
+}
+
+.navbar nav ul li a.cta-link:hover {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+/* Sticky Navigation Bar Styling (JS Support) */
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 10px 0;
+  backdrop-filter: blur(5px);
+}
+
+/* --- Hamburger Menu & Mobile Navigation Styles --- */
+.hamburger {
+  display: none; /* Hidden by default on desktop */
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 24px;
+  position: relative;
+  z-index: 1050; /* Above the navigation links */
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-text-dark);
+  margin: 5px 0;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Hamburger transition to X icon */
+.hamburger.active .bar:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active .bar:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active .bar:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --- 3. Hero Section --- */
+.hero {
+  /* Placeholder background image - REPLACE THIS URL */
+  background: url("placeholder-bg.jpg") center/cover;
+  background-color: var(--color-dark-bg);
+  color: var(--color-white);
+  padding: 180px 0;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.75) 0%,
+    rgba(204, 0, 0, 0.4) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h2 {
+  font-size: clamp(2.5em, 6vw, 4.5em);
+  margin-bottom: 25px;
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+.hero p {
+  font-size: clamp(1em, 3vw, 1.4em);
+  margin-bottom: 50px;
+  font-weight: 300;
+}
+
+/* CTAs */
+.cta-group {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cta-button {
+  padding: 16px 35px;
+  border-radius: 50px;
+  font-size: 1.1em;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.primary-cta {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border: 2px solid var(--color-primary);
+}
+
+.primary-cta:hover {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(204, 0, 0, 0.4);
+}
+
+.secondary-cta {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+}
+
+.secondary-cta:hover {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+/* --- 4. What We Do (Features) & Diagram Styling --- */
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+}
+
+.feature-card {
+  background: #303030;
+  color: var(--color-white);
+  padding: 35px;
+  border-radius: 10px;
+  text-align: center;
+  flex: 1 1 350px;
+  max-width: 450px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--box-shadow-card);
+}
+
+/* Circular Icon Wrapper */
+.card-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.feature-card:hover .card-icon-wrapper {
+  background-color: var(--color-primary);
+}
+
+.feature-card i {
+  font-size: 2.5em;
+  margin: 0;
+  color: var(--color-secondary);
+}
+
+.feature-card:hover i {
+  color: var(--color-white);
+}
+
+.feature-card h4 {
+  color: var(--color-white);
+  font-size: 1.5em;
+  margin-bottom: 10px;
+}
+
+/* Diagrammatic Placeholder */
+.diagram-placeholder {
+  height: 80px;
+  /* This inline SVG creates the dashed line with nodes */
+  background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10" preserveAspectRatio="none"><line x1="0" y1="5" x2="100" y2="5" stroke="%23333333" stroke-width="0.5" stroke-dasharray="3 3"/><circle cx="20" cy="5" r="1.5" fill="%23CC0000"/><circle cx="50" cy="5" r="3" fill="%23FF6B6B"/><circle cx="80" cy="5" r="1.5" fill="%23CC0000"/></svg>')
+    center/100% no-repeat;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: #888;
+  position: relative;
+}
+.diagram-placeholder p {
+  background-color: var(--color-dark-bg);
+  padding: 0 15px;
+  z-index: 10;
+  font-size: 0.9em;
+}
+
+/* --- 5. Our Network (Spokes) --- */
+.spokes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.spoke-card {
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  background: var(--color-white);
+  transition: box-shadow 0.3s ease;
+}
+
+.spoke-card:hover {
+  box-shadow: var(--box-shadow-card);
+  border-color: var(--color-primary);
+}
+
+.spoke-card i {
+  font-size: 3.5em;
+  color: var(--color-primary);
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.spoke-card:hover i {
+  transform: scale(1.1);
+}
+
+/* --- 6. Benefits Split --- */
+.benefit-split {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 20px 0;
+}
+
+.benefit-col {
+  flex: 1 1 45%;
+  padding: 30px;
+  border-radius: 10px;
+  background: var(--color-white);
+  box-shadow: var(--box-shadow-subtle);
+  min-width: 300px;
+}
+
+.benefit-col h3 {
+  text-align: left;
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--color-secondary);
+  padding-bottom: 10px;
+}
+
+.benefit-list {
+  list-style: none;
+  padding: 0;
+}
+
+.benefit-list li {
+  font-size: 1.1em;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.benefit-list li strong {
+  font-weight: 500;
+}
+
+.benefit-list li i {
+  color: var(--color-primary);
+  margin-right: 15px;
+  font-size: 1.5em;
+}
+
+/* --- 7. Final CTA Section --- */
+.final-cta-section {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  text-align: center;
+  padding: 80px 0;
+}
+
+.final-cta-section h2 {
+  color: var(--color-white);
+  margin-bottom: 10px;
+}
+
+.final-cta-section p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+}
+
+/* Adjust CTAs for dark background */
+.final-cta-section .primary-cta {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+  border-color: var(--color-white);
+}
+
+.final-cta-section .primary-cta:hover {
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  border-color: var(--color-secondary);
+}
+
+.final-cta-section .secondary-cta {
+  background-color: transparent;
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.final-cta-section .secondary-cta:hover {
+  background-color: var(--color-white);
+  color: var(--color-primary);
+}
+
+/* --- 8. Footer --- */
+.footer {
+  background: var(--color-dark-bg);
+  color: #cccccc;
+  padding-top: 60px;
+}
+
+.footer h4.logo {
+  color: var(--color-secondary);
+  margin-bottom: 15px;
+  font-size: 1.5em;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.footer-col h4 {
+  font-size: 1.3em;
+  margin-bottom: 20px;
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li a {
+  color: #cccccc;
+  display: block;
+  padding: 6px 0;
+  font-size: 0.95em;
+}
+
+.social-links a {
+  font-size: 1.8em;
+  color: var(--color-white);
+  margin-right: 20px;
+}
+
+.social-links a:hover {
+  color: var(--color-primary);
+}
+
+.copyright {
+  text-align: center;
+  padding: 20px 0;
+  border-top: 1px solid #333;
+  font-size: 0.9em;
+  color: #999;
+}
+
+/* --- 9. Scroll Reveal (JS Support) --- */
+.section,
+.feature-card,
+.spoke-card,
+.benefit-col {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.section.reveal,
+.feature-card.reveal,
+.spoke-card.reveal,
+.benefit-col.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered effect for cards within sections */
+.spokes-grid > div {
+  transition-delay: 0s;
+}
+.spokes-grid > div:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.spokes-grid > div:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+/* --- 10. Mobile Responsiveness --- */
+@media (max-width: 992px) {
+  /* Show hamburger, hide desktop navigation links */
+  .hamburger {
+    display: block;
+  }
+  .navbar .container {
+    flex-wrap: wrap; /* Allows logo and hamburger to wrap if needed */
+    justify-content: space-between; /* Keeps logo and hamburger on opposite ends */
+  }
+
+  /* Mobile Menu Style (Off-Canvas) */
+  #main-nav {
+    /* Default state: hidden and taking up the full width */
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out;
+    flex-basis: 100%; /* forces it onto a new line */
+  }
+
+  /* Mobile Menu Active State */
+  #main-nav.active {
+    max-height: 300px; /* Adjust based on number of links */
+  }
+
+  .navbar nav ul {
+    flex-direction: column;
+    padding: 0;
+    align-items: center;
+    width: 100%;
+    background-color: var(--color-white);
+    border-top: 1px solid #eee;
+  }
+
+  .navbar nav ul li {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid #f7f7f7;
+  }
+
+  .navbar nav ul li a {
+    display: block;
+    padding: 15px 0;
+  }
+
+  /* General Responsive Adjustments */
+  .hero {
+    padding: 120px 0;
+  }
+  .benefit-split {
+    flex-direction: column;
+  }
+  .benefit-col {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 768px) {
+  .diagram-placeholder {
+    display: none; /* Hide complex visual on small screens */
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-col {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 576px) {
+  .hero h2 {
+    font-size: 2.5em;
+  }
+  .cta-group {
+    flex-direction: column;
+  }
+  .cta-button {
+    width: 100%;
+  }
+  .features {
+    gap: 20px;
+  }
+}
