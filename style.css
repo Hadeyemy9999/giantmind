@@ -190,7 +190,7 @@ h3 {
 /* --- 3. Hero Section --- */
 .hero {
   /* Placeholder background image - REPLACE THIS URL */
-  background: url("placeholder-bg.jpg") center/cover;
+  background: url("image1.jpg") center/cover;
   background-color: var(--color-dark-bg);
   color: var(--color-white);
   padding: 180px 0;
