@@ -190,9 +190,9 @@ h3 {
 /* --- 3. Hero Section --- */
 .hero {
   /* Placeholder background image - REPLACE THIS URL */
-  background: url("./image1.jpg") center/cover;
+  background: url("https://www.google.com/imgres?q=job%20recruiter%20and%20candidate%20hub&imgurl=https%3A%2F%2Ftbcdn.talentbrew.com%2Fcompany%2F29289%2Fcms%2Fcandidate-hub-banner.jpg&imgrefurl=https%3A%2F%2Fjobs.carrier.com%2Fen%2Fcandidate-hub&docid=s5Y9L9YcwpubPM&tbnid=Qiuaj3DX5_BOgM&vet=12ahUKEwivqI3Mz_mQAxUoWEEAHfb9PKQQM3oECFIQAA..i&w=2881&h=940&hcb=2&ved=2ahUKEwivqI3Mz_mQAxUoWEEAHfb9PKQQM3oECFIQAA") center/cover;
   background-color: var(--color-dark-bg);
-  color: var(--color-white);
+  color: var(--color-blue);
   padding: 180px 0;
   text-align: center;
   position: relative;
