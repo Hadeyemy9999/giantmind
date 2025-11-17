@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GIANT MINDS: Partner or Hire Top Talent</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Import Modern Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Using Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      /* Specific Styles for Contact Page Layout and Form (Internal CSS for this page's layout) */
+      .contact-hero {
+        background-color: #f7f7f7;
+        padding: 80px 0 50px;
+        text-align: center;
+      }
+      .contact-hero h2 {
+        margin-bottom: 10px;
+        color: var(--color-primary);
+      }
+      .contact-hero p {
+        font-size: 1.15em;
+        color: var(--color-text-dark);
+        max-width: 700px;
+        margin: 0 auto 40px;
+      }
+      .contact-content {
+        display: flex;
+        gap: 40px;
+        padding: 60px 0;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .contact-info,
+      .contact-form-container {
+        flex: 1;
+      }
+      .contact-info {
+        padding: 20px;
+        background-color: var(--color-white);
+        border-radius: 10px;
+        box-shadow: var(--box-shadow-subtle);
+        align-self: stretch;
+      }
+      .contact-info h3 {
+        text-align: left;
+        border-bottom: 2px solid var(--color-secondary);
+        padding-bottom: 15px;
+        margin-bottom: 25px;
+      }
+      .contact-info ul {
+        list-style: none;
+        padding: 0;
+      }
+      .contact-info ul li {
+        font-size: 1.1em;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+      }
+      .contact-info ul li i {
+        color: var(--color-primary);
+        margin-right: 15px;
+        font-size: 1.5em;
+      }
+
+      /* Form Styling */
+      .contact-form-container {
+        padding: 30px;
+        background-color: var(--color-white);
+        border-radius: 10px;
+        box-shadow: var(--box-shadow-card);
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--color-text-dark);
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 1em;
+        transition: border-color 0.3s;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--color-primary);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.2);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .submit-button {
+        width: 100%;
+        padding: 15px;
+        background-color: var(--color-primary);
+        color: var(--color-white);
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        text-transform: uppercase;
+      }
+      .submit-button:hover {
+        background-color: var(--color-secondary);
+        transform: translateY(-2px);
+      }
+
+      /* Success Message Modal */
+      #success-message {
+        display: none;
+        text-align: center;
+        padding: 40px;
+        border-radius: 10px;
+        background-color: #e6ffe6;
+        color: #1a7a1a;
+        border: 1px solid #99ff99;
+        margin-top: 20px;
+      }
+      #success-message i {
+        font-size: 3em;
+        color: #1a7a1a;
+        margin-bottom: 15px;
+      }
+
+      @media (max-width: 768px) {
+        .contact-content {
+          flex-direction: column;
+          gap: 20px;
+        }
+        .contact-info {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. Navigation Bar (Identical to Index) -->
+    <header class="navbar">
+      <div class="container">
+        <nav id="main-nav">
+          <ul>
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="index.html#network">Our Network</a></li>
+            <li>
+              <a href="contact-candidate.html" class="cta-link">Join/Partner</a>
+            </li>
+          </ul>
+        </nav>
+        <h1 class="logo">GIANT MINDS</h1>
+
+        <button
+          class="hamburger"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </header>
+    <!-- Page Header -->
+    <section class="contact-hero">
+      <div class="container">
+        <h2>Join the GIANT MINDS Network</h2>
+        <p>
+          Whether you're looking to hire elite talent, provide specialized
+          training, or mentor the next generation, we want to hear from you.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Form & Info Section -->
+    <div class="container contact-content section">
+      <!-- 1. Contact Information and Why Us (Partner Focus) -->
+      <div class="contact-info reveal">
+        <h3>Benefits of Becoming a Spoke Partner</h3>
+        <ul>
+          <li>
+            <i class="fas fa-handshake"></i> **Employer Partners:** Access
+            pre-vetted candidates tailored to your specific job requirements.
+          </li>
+          <li>
+            <i class="fas fa-certificate"></i> **Training Institutions:** Gain
+            accreditation and feed your students directly into top job
+            pipelines.
+          </li>
+          <li>
+            <i class="fas fa-users"></i> **Mentors/Experts:** Leverage the GIANT
+            MINDS brand to expand your industry influence and guide rising
+            stars.
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2. Partner Form -->
+      <div class="contact-form-container reveal">
+        <h3 class="red-text" style="text-align: center">Partner Inquiry</h3>
+
+        <form id="partner-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="company">Company / Institution Name</label>
+            <input type="text" id="company" name="company" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="partner-type">I am interested in becoming a...</label>
+            <select id="partner-type" name="partner-type" required>
+              <option value="">-- Select Partner Type --</option>
+              <option value="Employer">Employer / Hiring Partner</option>
+              <option value="Training">Training Institution / Academy</option>
+              <option value="Mentor">Mentor / Industry Expert</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message"
+              >Specific Needs or Inquiry (e.g., "We need 5 Java Developers," or
+              "We offer Cybersecurity training.")</label
+            >
+            <textarea id="message" name="message" required></textarea>
+          </div>
+
+          <button type="submit" class="submit-button">
+            Submit Partnership Inquiry
+          </button>
+        </form>
+
+        <!-- Success Message (Requires JS logic) -->
+        <div id="success-message">
+          <i class="fas fa-check-circle"></i>
+          <h4>Inquiry Received!</h4>
+          <p>
+            Thank you for your interest in partnering with GIANT MINDS. Our team
+            will review your inquiry and be in touch shortly to discuss next
+            steps.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Footer (Identical to Index) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col logo-info">
+            <h4 class="logo">GIANT MINDS</h4>
+            <p>
+              Building a system that works. Fueling your next breakthrough hire.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="index.html#hero">Home</a></li>
+              <li><a href="index.html#about">About Us</a></li>
+              <li><a href="index.html#network">Our Network</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="footer-col social-links">
+            <h4>Connect</h4>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-facebook-square"></i></a>
+            <a href="#"><i class="fab fa-twitter-square"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 GIANT MINDS. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Link JavaScript file for interactivity -->
+    <script src="script.js"></script>
+  </body>
+</html>
